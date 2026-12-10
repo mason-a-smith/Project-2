@@ -1,25 +1,35 @@
-I used OpenAI Codex to integrate the two models, interpret financing disclosures, draft the committee materials and test the system. The app includes a Purdue GenAI Studio API option and replays a documented Codex review by default.
+I used OpenAI Codex to integrate Project 1 funding and valuation with Project 2's allocation workflow, interpret financing disclosures and test the system. The app includes a Purdue GenAI Studio API option and replays a documented Codex review by default.
 
 The analysis and the decision are mine, Mason Smith. This is education, not investment advice.
 
-# Foundation committee | TeraWulf funding review
+# Foundation committee | TeraWulf allocation review
 
-Use this app to decide whether WULF can stay on routine valuation watch. It runs the same construction forecast twice, passes the funding result to the foundation portfolio monitor, and shows what evidence would reopen the position.
+The app compares Project 2's historical 65% SGOV / 35% ACWI simulation with proposals to sell ACWI and buy 0.5% or 1% WULF in a $100 million simulated fund. Project 1 funding feasibility and valuation determine the first condition blocking each trade. The allocation impact remains visible even when a gate blocks execution.
 
 ## Start the web app
 
-Download the **capstone branch** from [GitHub](https://github.com/mason-a-smith/Project-2/tree/capstone) using Code → Download ZIP. Extract it. In a terminal in the extracted folder containing app.py, run:
+Download the **capstone** branch from [GitHub](https://github.com/mason-a-smith/Project-2/tree/capstone), extract it and run this command from the folder containing `app.py`:
 
-```
+```powershell
 python -B app.py
 ```
 
-Open http://127.0.0.1:8766/ in your browser. Python 3.10 or newer suffices. All dependencies are included in the Python standard library. On Windows you can substitute `py -3` for `python`. For a busy port, run `python -B app.py --port 8767` and open the displayed address. Ctrl+C stops the server.
+Open `http://127.0.0.1:8766/`. Python 3.10 or newer is sufficient. The app uses the standard library. To use another port, run `python -B app.py --port 8767` and open the printed address. Press Ctrl+C to stop the server.
 
-The opening screen replays the saved evidence review and evaluates **one fixed Candidate A portfolio** under two corporate funding cases. Read the verdict and peak gap, then examine each mandate check and the instrument-by-instrument credit interpretation. Open the manual protocol to see the exact prompt. A malformed or unsupported response withholds the decision. Select saved review again to recover. No key or network access is needed for replay.
+## Read the decision
 
-For a new API review, obtain an API key and a currently available chat model from Purdue GenAI Studio. Set `PURDUE_GENAI_KEY` and `PURDUE_GENAI_MODEL` in the environment that launches Python. Select **Run Purdue API** and press **Evaluate decision**. Keep keys out of files. If access fails, paste the exact displayed prompt into your assistant, preserve its response, select **Validate pasted AI output**, paste the JSON and evaluate. Record tool, model, date and guard verdict for a new official run. [RCAC API guide](https://docs.rcac.purdue.edu/services/genai/api/)
+The first screen says what the proposed trade is, its portfolio consequences and the first blocking condition. At 1%, it sells $1 million of ACWI and buys $1 million of WULF while leaving the $65 million SGOV sleeve unchanged. If WULF falls 50% while ACWI is flat, that trade adds $500,000 of loss versus the reference portfolio. SGOV reserve eligibility is provisional. The proposed WULF portfolio's historical volatility and drawdown are marked **Not tested** because WULF is absent from Project 2's dated return data.
 
-Run the regression and HTTP checks with `python -B -m unittest discover -v`. The tests include a conflicting corporate signal and an unsupported revolver admission. [Decision memo](docs/decision-memo.md) · [Validation and locked record](docs/validation-and-ai-use.md) · [Manifest](MANIFEST.md).
+The financing and valuation drill-down compares the historical $3.5 billion assumed limit with the $0 amount admitted by the cutoff evidence. The assumed case blocks at valuation; the evidence-supported case blocks at funding. The app also reports the system-use verdict separately from the allocation action. The synthetic funded case used in tests is a test fixture, not a financing claim or live scenario.
 
-The original Project 1 engine and Project 2 mandate checker are reused directly. The capstone adds an evidence review and monitoring decision. Its two-case comparison retains the June 30 capital structure, the October 19 evidence cutoff and Candidate A’s original holding definitions.
+Project 1's repaired corporate forecast and DCF are reused in `engine.py`. Project 2's allocation workflow and dated four-fund price history are reused from the repaired portfolio work; the 65/35 simulation and portfolio comparisons are implemented in `committee.py`. Project 2 historical data provenance and download timing are in `evidence/project2-prices-source.json`. The cutoff financing interpretation is guarded in `ai_review.py`.
+
+## AI financing review
+
+By default the app replays the documented AI review. For a live API call, set `PURDUE_GENAI_KEY` and `PURDUE_GENAI_MODEL` in the launching environment, choose **Run Purdue API** and submit. Keep keys out of files. If API access is unavailable, paste the exact prompt in the manual protocol, preserve the complete JSON response, choose **Validate pasted AI output** and submit. Invalid, unsupported or incomplete output withholds the decision. [Purdue GenAI Studio API guide](https://docs.rcac.purdue.edu/services/genai/api/)
+
+## Verify
+
+Run `python -B -m unittest discover -v`. The end-to-end checks cover the funding and valuation gates, the synthetic funded test fixture, the two proposed trades, portfolio impact, the historical locked input and the browser entry point.
+
+[Decision memo](docs/decision-memo.md) · [Validation and AI use](docs/validation-and-ai-use.md) · [Manifest](MANIFEST.md)

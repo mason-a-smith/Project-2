@@ -1,22 +1,29 @@
-I used OpenAI Codex to integrate the two models, interpret financing disclosures, draft the committee materials and test the system. The app includes a Purdue GenAI Studio API option and replays a documented Codex review by default.
+I used OpenAI Codex to integrate Project 1 funding and valuation with Project 2's allocation workflow, interpret financing disclosures and test the system. The app includes a Purdue GenAI Studio API option and replays a documented Codex review by default.
 
 The analysis and the decision are mine, Mason Smith. This is education, not investment advice.
 
-# Committee vote | TeraWulf and the foundation
+# Committee recommendation | WULF allocation
 
-**Action. Keep direct WULF exposure at 0%, retain Candidate A for paper monitoring, and move WULF to funding review.** Require a dated financing plan before reopening the position. **System vote. Revise before approving it for live investment decisions.** The committee can use the current version to assign diligence and reproduce the historical decision.
+**Action:** Do not buy WULF today. Keep direct exposure at 0%. The comparison makes a concrete 1% proposal visible: sell $1 million ACWI and buy $1 million WULF in the $100 million simulated portfolio. Require verified construction financing and a positive residual equity valuation before reconsidering; then rerun the portfolio mandate checks. The 0.5% proposal is shown as a smaller alternative, but it encounters the same first gate.
 
-Project 1 starts with a $3.5 billion assumed incremental borrowing limit. Under that assumption construction remains funded at each modeled period end, peak project borrowing reaches $3.330 billion, and the DCF produces negative $2.453 billion of uncapped equity. The displayed common value floors at $0 per share. Even that funding assumption provides little basis for buying equity.
+**System decision:** Revise before approving for live decision use. Use the system for committee triage and reproducible scenario analysis while financing evidence, valuation and missing WULF return coverage are addressed.
 
-The evidence review admits **$0 of verified incremental construction borrowing** as of October 19, 2026. That amount measures what the reviewed record establishes. The August filing reports termination of the Kentucky bridge in April. The $250 million revolver included a pre-commencement cap of $75 million. June and July letters of credit consumed approximately $74.2 million on the disclosed figures. Establishing the remainder available to a particular construction borrower on October 19 requires an updated facility balance, permitted use and draw conditions. Count existing debt once, and keep asset-sale installments in the existing cash flow bridge. [August 10-Q](https://www.sec.gov/Archives/edgar/data/1083301/000108330126000166/wulf-20260630.htm)
+## What the allocation changes
 
-| Corporate case | First shortfall | Peak shortfall | Equity output | Portfolio action |
-| --- | --- | --- | --- | --- |
-| Assumed facility | None | $0 | −$2.453bn uncapped | Routine valuation watch |
-| Evidence-supported borrowing | 2027, $2.544bn | 2028, $2.919bn | DCF withheld | Funding review required |
+The Project 2 historical reference is 65% SGOV / 35% ACWI. The 1% proposal keeps the $65 million SGOV sleeve and changes the other sleeves to 34% ACWI and 1% WULF. The 0.5% proposal sells $500,000 ACWI for $500,000 WULF. For a scenario where WULF loses 50% and ACWI is flat, the 1% trade adds $500,000 portfolio loss versus the reference; the 0.5% trade adds $250,000. The modeled reserve is $65 million, $62 million above the 3% minimum, with SGOV reserve eligibility still provisional.
 
-Shortfalls persist through 2031. They carry forward, so adding them overstates the financing need. Candidate A passes all five arithmetic checks in both cases. At the stated $100 million starting size, 14% is reserve eligible under the inherited classifications, against a $3 million requirement. All holdings qualify within five days under the assumed redemption schedule. Direct single-company exposure is zero. Index look-through exposure, actual execution liquidity, five-year inflation-adjusted net returns and future losses remain unmeasured. The Project 2 ETF simulation is a different portfolio.
+Project 2's monthly return history covers 60 observations from October 2021 through September 2026. The 65/35 reference portfolio uses those dated SGOV and ACWI returns for annualized arithmetic return, annualized sample volatility and maximum drawdown. Project 2 does not contain WULF prices, so historical volatility, drawdown and expected return for either proposed WULF mix are marked **Not tested**. The five Project 2 arithmetic controls are shown, with those WULF-dependent return and risk checks explicitly not tested.
 
-**What changes the votes.** Reopen financing diligence with an executed project-specific agreement, a reconciled undrawn balance at the review date and demonstrated satisfaction of draw conditions. Map the draws to actual construction payments and retain the $100 million minimum model cash balance. Once the plan clears that test, update costs, delivery, rent, debt and diluted shares to one valuation date. Require Project 1’s 25% margin of safety to a defensible positive lower value and committee authorization before initiating. An approved funding plan alone returns the issuer to valuation watch.
+## What blocks the trade
 
-For system approval, require independent validation of facility eligibility, a dated facility-by-project draw schedule, and a repeatable check of payout liquidity and portfolio exposure using actual holdings. Re-run the contradiction test and obtain an independent operator’s reproduction. Until those items are evidenced, the committee can rely on the system for research triage only.
+At the evidence-supported $0 incremental financing amount, Project 1's forecast has positive period funding gaps and withholds the DCF. Funding is the first block. Under the historical $3.5 billion assumed financing case, the forecast is funded, but residual equity remains negative at about $2.453 billion uncapped; valuation blocks the same proposal. Thus the financing change moves the same proposed allocation from the valuation gate to the funding gate without changing its trade dollars or portfolio downside. The former value is not a positive basis for purchase.
+
+The saved financing packet admits no verified incremental financing as of October 19, 2026. This is an evidence classification, not a claim that TeraWulf has no facilities. A dated executed construction agreement, reconciled undrawn balance and demonstrated draw conditions could change the funding gate. A supportable positive lower equity value could change the valuation gate. Validated WULF history and confirmed reserve eligibility could resolve portfolio checks now marked untested or provisional.
+
+## Scope and limits
+
+Project 1's repaired forecast and DCF are reused. Project 2's dated four-ETF price data and allocation controls are reused. WULF's trade funding source is explicitly ACWI. The downside scenario is a transparent shock, not a probability forecast. SGOV reserve eligibility, underlying index issuer exposure, market execution, taxes and payout timing are not established by this model. Its historical ETF returns are descriptive and not an as-of forecast.
+
+The synthetic funded case is a **test fixture only**: it supplies a hypothetical $5 billion project debt limit to demonstrate that the flow advances from funding to valuation. It is not an asserted financing commitment or the committee case.
+
+For system approval, require independent verification of financing eligibility and draw timing, a positive and refreshed valuation case before a trade can pass, confirmation of the reserve classification, and repeatable validation by an independent operator. Until then, the system-use verdict remains **REVISE** even as the portfolio action remains a clear no-trade decision.
