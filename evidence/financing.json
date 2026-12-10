@@ -1,0 +1,42 @@
+[
+  {
+    "id": "BR",
+    "date": "2026-08-05",
+    "section": "August 10-Q, Note 10, Bridge Credit Facility",
+    "text": "March construction bridge had a $500m ceiling and a $100m initial borrowing. On April 16 the borrower repaid the balance and terminated the agreement.",
+    "ceiling": 500,
+    "source": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000166/wulf-20260630.htm"
+  },
+  {
+    "id": "RC",
+    "date": "2026-08-05",
+    "section": "August 10-Q, Note 10 Revolving Credit Facility and Note on Kentucky power collateral",
+    "text": "May revolver: $250m aggregate, $75m cap before first commencement. June outstanding LC $0.2m, July additional LC $74m. At most $0.8m mechanically remains on those observations under the old cap. No October 19 availability certificate, project allocation or draw-condition reconciliation in the reviewed packet.",
+    "ceiling": 250,
+    "source": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000166/wulf-20260630.htm"
+  },
+  {
+    "id": "DEBT",
+    "date": "2026-08-05",
+    "section": "August 10-Q, Note 10 and June opening bridge",
+    "text": "Outstanding borrowings of $5,725m principal are already recognized in the June 30 opening bridge. Opening cash is separately included.",
+    "ceiling": 5725,
+    "source": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000166/wulf-20260630.htm"
+  },
+  {
+    "id": "SALE",
+    "date": "2026-07-06",
+    "section": "July 8-K, Abernathy sale and Justified lease",
+    "text": "Sale consideration of approximately $530m is payable in installments. Project 1 already models net receipts. The lease supplies operating demand.",
+    "ceiling": 530,
+    "source": "https://www.sec.gov/Archives/edgar/data/1083301/000110465926080583/tm2619468d1_8k.htm"
+  },
+  {
+    "id": "POWER",
+    "date": "2026-10-05",
+    "section": "October 5 8-K, Kentucky Power agreements",
+    "text": "Amendments provide a conditional power delivery schedule for Muskie. They specify no bank facility available for the modeled construction.",
+    "ceiling": 0,
+    "source": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-064757/0001628280-26-064757.pdf"
+  }
+]
