@@ -8,6 +8,10 @@ The analysis and the decision are mine, Mason Smith. This is education, not inve
 
 **System decision:** Revise before approving for live decision use. Use the system for committee triage and reproducible scenario analysis while financing evidence, valuation and missing WULF return coverage are addressed.
 
+The dashboard now exposes live WACC, terminal growth, proposed direct WULF weight and assumed ACWI look-through WULF exposure controls. These update DCF sensitivity curves, the proposed allocation, combined WULF exposure, downside dollars and the evidence-constrained fund optimizer. The optimizer selects only among funds with dated return history; it does not claim a global optimum including WULF when WULF return and risk are untested.
+
+The 8% issuer ceiling used to constrain the ACWI look-through scenario is an inherited illustrative portfolio rule. It is applied to direct plus assumed indirect WULF exposure for sensitivity analysis; it is not confirmation of ACWI's constituents or an updated client mandate.
+
 ## What the allocation changes
 
 The Project 2 historical reference is 65% SGOV / 35% ACWI. The 1% proposal keeps the $65 million SGOV sleeve and changes the other sleeves to 34% ACWI and 1% WULF. The 0.5% proposal sells $500,000 ACWI for $500,000 WULF. For a scenario where WULF loses 50% and ACWI is flat, the 1% trade adds $500,000 portfolio loss versus the reference; the 0.5% trade adds $250,000. The modeled reserve is $65 million, $62 million above the 3% minimum, with SGOV reserve eligibility still provisional.

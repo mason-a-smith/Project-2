@@ -1,12 +1,9 @@
 """Integration and HTTP checks for the Project 1 / Project 2 committee flow."""
 import json
-import threading
 import unittest
-from urllib.request import urlopen
-from http.server import ThreadingHTTPServer
-from app import Handler, render
 from ai_review import ROOT, review_financing, validate_review
 from committee import decide, evaluate_trade, funding_case
+from dashboard_model import run_sensitivity
 
 
 class CommitteeTests(unittest.TestCase):
@@ -64,26 +61,20 @@ class CommitteeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_review(packet, json.dumps(rows[:-1]))
 
-    def test_main_screen_shows_action_impact_and_gate(self):
-        page = render(decide())
-        for phrase in ('Sell 1,000,000 of ACWI', 'buy 1,000,000 of WULF', 'Funding', '$500,000',
-                       'System-use verdict: REVISE', 'SGOV $65m eligibility provisional'):
-            self.assertIn(phrase, page)
-        self.assertLess(page.index('Portfolio action'), page.index('Allocation comparison'))
-        self.assertLess(page.index('Allocation comparison'), page.index('System-use verdict'))
-        self.assertIn('Financing evidence and valuation drill-down', page)
-
-    def test_browser_entry(self):
-        with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server:
-            thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
-            try:
-                with urlopen(f'http://127.0.0.1:{server.server_port}/', timeout=5) as response:
-                    page = response.read().decode()
-                    self.assertEqual(response.status, 200)
-                    self.assertIn('Portfolio action: Do not trade WULF today', page)
-                    self.assertIn('Allocation comparison', page)
-            finally:
-                server.shutdown(); thread.join()
+    def test_live_slider_inputs_update_valuation_and_allocation(self):
+        base = run_sensitivity(.10, .02, .01, 0, evidence_limit=0)
+        changed = run_sensitivity(.12, .01, .03, .10, evidence_limit=0)
+        self.assertNotEqual(base['valuation']['assumed_funded_equity_value_m'],
+                            changed['valuation']['assumed_funded_equity_value_m'])
+        self.assertEqual(base['allocation']['trade_dollars'], 1_000_000)
+        self.assertEqual(changed['allocation']['trade_dollars'], 3_000_000)
+        self.assertAlmostEqual(changed['allocation']['proposal']['ACWI'], .32)
+        self.assertGreater(changed['allocation']['total_wulf_exposure_pct_nav'],
+                           base['allocation']['total_wulf_exposure_pct_nav'])
+        self.assertEqual(base['first_block']['gate'], 'Funding')
+        self.assertEqual(changed['allocation']['proposal_historical_volatility'], 'Not tested')
+        self.assertEqual(len(base['valuation']['wacc_curve']), 7)
+        self.assertEqual(len(base['valuation']['growth_curve']), 5)
 
 
 if __name__ == '__main__':

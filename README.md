@@ -1,35 +1,40 @@
-I used OpenAI Codex to integrate Project 1 funding and valuation with Project 2's allocation workflow, interpret financing disclosures and test the system. The app includes a Purdue GenAI Studio API option and replays a documented Codex review by default.
+I used OpenAI Codex to integrate Project 1 funding and valuation with Project 2's allocation workflow, interpret financing disclosures and build this interactive dashboard. The financing review includes a Purdue GenAI Studio API option and replays a documented Codex review by default.
 
 The analysis and the decision are mine, Mason Smith. This is education, not investment advice.
 
-# Foundation committee | TeraWulf allocation review
+# Foundation committee | TeraWulf Allocation Studio
 
-The app compares Project 2's historical 65% SGOV / 35% ACWI simulation with proposals to sell ACWI and buy 0.5% or 1% WULF in a $100 million simulated fund. Project 1 funding feasibility and valuation determine the first condition blocking each trade. The allocation impact remains visible even when a gate blocks execution.
+This Streamlit dashboard joins Project 1's construction funding and DCF with Project 2's dated fund return history. It compares the historical 65% SGOV / 35% ACWI reference, a user-selected direct WULF proposal funded from ACWI, and the lowest-risk SGOV/ACWI mix that passes the selected historical mandate rules.
 
-## Start the web app
+## Start the app
 
-Download the **capstone** branch from [GitHub](https://github.com/mason-a-smith/Project-2/tree/capstone), extract it and run this command from the folder containing `app.py`:
+From a clean checkout with Python 3.10 or newer:
 
 ```powershell
+python -m pip install -r requirements.txt
 python -B app.py
 ```
 
-Open `http://127.0.0.1:8766/`. Python 3.10 or newer is sufficient. The app uses the standard library. To use another port, run `python -B app.py --port 8767` and open the printed address. Press Ctrl+C to stop the server.
+Open `http://127.0.0.1:8501/`. Keep the terminal open while using the dashboard; press Ctrl+C to stop it. You can also run `python -m streamlit run app.py` after installing the requirements.
 
-## Read the decision
+## Use the controls
 
-The first screen says what the proposed trade is, its portfolio consequences and the first blocking condition. At 1%, it sells $1 million of ACWI and buys $1 million of WULF while leaving the $65 million SGOV sleeve unchanged. If WULF falls 50% while ACWI is flat, that trade adds $500,000 of loss versus the reference portfolio. SGOV reserve eligibility is provisional. The proposed WULF portfolio's historical volatility and drawdown are marked **Not tested** because WULF is absent from Project 2's dated return data.
+The sidebar has live sliders for WACC, terminal growth, proposed direct WULF weight, and an assumed WULF share embedded in ACWI. Changing them reruns the DCF, the portfolio comparison, and the constrained ETF optimizer. The main screen shows the slider-selected trade, portfolio action gate, the separate system-use verdict, allocation chart, live dollar metrics, WACC and terminal-growth valuation curves, and mandate checks.
 
-The financing and valuation drill-down compares the historical $3.5 billion assumed limit with the $0 amount admitted by the cutoff evidence. The assumed case blocks at valuation; the evidence-supported case blocks at funding. The app also reports the system-use verdict separately from the allocation action. The synthetic funded case used in tests is a test fixture, not a financing claim or live scenario.
+Direct WULF exposure is funded by selling ACWI; SGOV remains at 65% in the trade proposal. The indirect WULF slider is a look-through assumption, not verified fund holdings. The portfolio calculation reports both direct and indirect WULF exposure and their downside impact. SGOV reserve eligibility remains provisional.
 
-Project 1's repaired corporate forecast and DCF are reused in `engine.py`. Project 2's allocation workflow and dated four-fund price history are reused from the repaired portfolio work; the 65/35 simulation and portfolio comparisons are implemented in `committee.py`. Project 2 historical data provenance and download timing are in `evidence/project2-prices-source.json`. The cutoff financing interpretation is guarded in `ai_review.py`.
+The optimizer uses Project 2's monthly SGOV and ACWI return observations and the 6.5% estimated-return, 3% reserve, 6.5% volatility and 8% WULF look-through limits. The 8% single-issuer cap is an inherited illustrative rule applied to direct WULF plus the slider's ACWI look-through assumption; it does not establish ACWI's actual WULF holdings. The optimizer selects the lowest-volatility eligible mix from the data-supported funds. WULF has no dated return series in Project 2, so its historical expected return, volatility and drawdown are marked **Not tested**; the optimizer does not invent those inputs or claim a globally optimal WULF weight. It displays an evidence-constrained fund optimum and a separate WULF what-if trade.
 
-## AI financing review
+WACC and terminal growth update Project 1's DCF using the historical assumed $3.5 billion financing case, clearly labeled as a sensitivity rather than a verified commitment. The actual financing evidence remains a separate gate: the reviewed packet admits $0 of incremental construction financing and withholds that case's DCF. The historical changed-input record is preserved.
 
-By default the app replays the documented AI review. For a live API call, set `PURDUE_GENAI_KEY` and `PURDUE_GENAI_MODEL` in the launching environment, choose **Run Purdue API** and submit. Keep keys out of files. If API access is unavailable, paste the exact prompt in the manual protocol, preserve the complete JSON response, choose **Validate pasted AI output** and submit. Invalid, unsupported or incomplete output withholds the decision. [Purdue GenAI Studio API guide](https://docs.rcac.purdue.edu/services/genai/api/)
+Project 1's repaired forecast and DCF are reused in `engine.py`. Project 2's dated monthly price file is in `evidence/project2-prices.csv`, with source metadata in `evidence/project2-prices-source.json`. The allocation controls are implemented in `dashboard_model.py` and `committee.py`.
 
-## Verify
+## Financing AI review
 
-Run `python -B -m unittest discover -v`. The end-to-end checks cover the funding and valuation gates, the synthetic funded test fixture, the two proposed trades, portfolio impact, the historical locked input and the browser entry point.
+The app replays the saved evidence review by default. The sidebar can call Purdue GenAI Studio or validate pasted JSON against the same evidence and schema guard. For API access, set `PURDUE_GENAI_KEY` and `PURDUE_GENAI_MODEL` in the launch environment. Keep credentials out of project files. [Purdue GenAI Studio API guide](https://docs.rcac.purdue.edu/services/genai/api/)
+
+The synthetic funded scenario remains a test fixture only. It is not financing evidence or the live committee case.
+
+Run the checks with `python -B -m unittest discover -v` after installing the requirements. They cover the locked funding change, both trade gates, and live slider-driven calculations.
 
 [Decision memo](docs/decision-memo.md) · [Validation and AI use](docs/validation-and-ai-use.md) · [Manifest](MANIFEST.md)
