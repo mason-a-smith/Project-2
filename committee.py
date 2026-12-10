@@ -131,6 +131,19 @@ def decide(route='saved', pasted=None, fixture_funded=False):
                  'reserve_headroom_dollars': FUND_SIZE * (.65 - RESERVE_MINIMUM),
                  'historical_metrics': _metrics({'SGOV': .65, 'ACWI': .35}, dated_returns),
                  'wulf_downside_incremental_loss_dollars': 0}
+    reference['mandate_checks'] = [
+        {'name': 'Fully invested', 'measured': 1.0, 'limit': 1.0, 'pass': True},
+        {'name': 'Long only', 'measured': 0.0, 'limit': '>= 0', 'pass': True},
+        {'name': 'Expected return >= 6.5%',
+         'measured': reference['historical_metrics']['annualized_arithmetic_return'],
+         'limit': RETURN_TARGET,
+         'pass': reference['historical_metrics']['annualized_arithmetic_return'] >= RETURN_TARGET},
+        {'name': 'Reserve >= 3% (SGOV eligibility provisional)', 'measured': .65,
+         'limit': RESERVE_MINIMUM, 'pass': .65 >= RESERVE_MINIMUM},
+        {'name': 'Volatility <= 6.5%', 'measured': reference['historical_metrics']['annualized_volatility'],
+         'limit': RISK_LIMIT,
+         'pass': reference['historical_metrics']['annualized_volatility'] <= RISK_LIMIT},
+    ]
     selected = trades['1.0% WULF']
     action = {'recommendation': 'Do not trade WULF today',
               'proposed_trade': selected['impact']['trade'],

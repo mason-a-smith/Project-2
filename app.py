@@ -39,6 +39,11 @@ def render(report=None, problem=None):
                  f"<td>${sc['incremental_loss_dollars']:,.0f}</td><td>Baseline vol {metrics['baseline']['annualized_volatility']:.2%}; baseline max drawdown {metrics['baseline']['maximum_drawdown']:.2%}; proposal: Not tested</td>"
                  f"<td>{esc(block['gate'] if block else 'No block')}</td></tr>")
     page += '</table><p>Proposed WULF historical volatility and drawdown are Not tested because WULF is not in Project 2’s dated return file. SGOV reserve eligibility remains provisional.</p>'
+    page += '<details><summary>Reference portfolio mandate checks</summary><ul>'
+    for check in ref['mandate_checks']:
+        measured = f"{check['measured']:.2%}" if isinstance(check['measured'], (int, float)) else check['measured']
+        page += f"<li>{esc(check['name'])}: {esc(measured)} — {'Pass' if check['pass'] else 'Fail'}</li>"
+    page += '</ul></details>'
     scenario_gates = report['portfolio_comparison']['financing_scenarios']
     page += (f"<p>Same 1% allocation, financing gate effect: at the assumed $3.5bn limit the first block is "
              f"<b>{esc(scenario_gates['Assumed $3.5bn']['1.0% WULF']['first_block']['gate'])}</b>; "
