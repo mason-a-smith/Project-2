@@ -13,6 +13,11 @@ class CommitteeTests(unittest.TestCase):
     def test_unfunded_proposals_keep_portfolio_impact_visible(self):
         result = decide()
         options = result['portfolio_comparison']['options']
+        financing = result['portfolio_comparison']['financing_scenarios']
+        self.assertEqual(financing['Assumed $3.5bn']['1.0% WULF']['first_block']['gate'], 'Valuation')
+        self.assertEqual(financing['Evidence-supported']['1.0% WULF']['first_block']['gate'], 'Funding')
+        self.assertEqual(financing['Assumed $3.5bn']['1.0% WULF']['impact']['proposed_weights'],
+                         financing['Evidence-supported']['1.0% WULF']['impact']['proposed_weights'])
         for label, pct, loss in [('0.5% WULF', .005, -250_000), ('1.0% WULF', .01, -500_000)]:
             option = options[label]
             self.assertEqual(option['first_block']['gate'], 'Funding')
