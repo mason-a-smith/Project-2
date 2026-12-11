@@ -19,7 +19,7 @@ Open `http://127.0.0.1:8501/`. Keep the terminal open while using the dashboard;
 
 ## Use the controls
 
-The sidebar has live sliders for WACC, terminal growth, proposed direct WULF weight, and an assumed WULF share embedded in ACWI. Changing them reruns the DCF, the portfolio comparison, and the constrained ETF optimizer. The main screen shows the slider-selected trade, portfolio action gate, the separate system-use verdict, allocation chart, live dollar metrics, WACC and terminal-growth valuation curves, and mandate checks.
+The sidebar has live sliders for WACC, terminal growth, proposed direct WULF weight, and an assumed WULF share embedded in ACWI. Changing them reruns the DCF, the portfolio comparison, and the constrained ETF optimizer. The main screen shows the slider-selected trade, portfolio action gate, the separate system-use verdict, stacked allocation chart, a direct-WULF-weight chart that makes small target changes easier to see, live dollar metrics, WACC and terminal-growth valuation curves, and mandate checks. The ETF-only optimum is expected to remain unchanged by the direct WULF slider because the optimizer excludes WULF while its return/risk data are unavailable; the selected what-if portfolio and trade dollars do change.
 
 Direct WULF exposure is funded by selling ACWI; SGOV remains at 65% in the trade proposal. The indirect WULF slider is a look-through assumption, not verified fund holdings. The portfolio calculation reports both direct and indirect WULF exposure and their downside impact. SGOV reserve eligibility remains provisional.
 

@@ -98,6 +98,7 @@ metric_cols[3].metric('SGOV reserve headroom', f"${allocation['reserve_headroom_
 st.subheader('Allocation comparison')
 base = allocation['baseline']
 proposal = allocation['proposal']
+st.info(f"Your slider sets direct WULF to {direct_pct:.1f}% (${trade:,.0f}); ACWI falls to {proposal['ACWI']:.1%}. This changes the selected what-if row. The evidence-constrained optimum is calculated only over SGOV and ACWI because WULF has no dated return/risk series and is blocked by the current funding evidence.")
 if optimal:
     optimum_weights = optimal['weights']
     optimal_row = {'Portfolio':'Evidence-constrained ETF optimum', 'SGOV':optimum_weights['SGOV'],
@@ -112,6 +113,13 @@ chart_rows = [
     optimal_row,
 ]
 st.bar_chart(pd.DataFrame(chart_rows).set_index('Portfolio'), stack=True, height=320)
+st.markdown('**Direct WULF weight by portfolio (%)**')
+direct_chart = pd.DataFrame([
+    {'Portfolio':'Project 2 reference','Direct WULF (%)':0.0},
+    {'Portfolio':'Selected slider proposal','Direct WULF (%)':direct_pct},
+    {'Portfolio':'Evidence-constrained optimum','Direct WULF (%)':0.0},
+]).set_index('Portfolio')
+st.bar_chart(direct_chart, height=200)
 compare_left, compare_right = st.columns([1.4, 1])
 with compare_left:
     rows = [
