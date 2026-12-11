@@ -73,6 +73,12 @@ class CommitteeTests(unittest.TestCase):
                            base['allocation']['total_wulf_exposure_pct_nav'])
         self.assertEqual(base['first_block']['gate'], 'Funding')
         self.assertEqual(changed['allocation']['proposal_historical_volatility'], 'Not tested')
+        self.assertEqual(len(base['allocation']['return_by_weight']), 11)
+        self.assertEqual(len(base['allocation']['return_scenarios_by_weight']), 11)
+        loss_case = run_sensitivity(.10, .02, .01, 0, evidence_limit=0, wulf_return_pct=-.50)
+        gain_case = run_sensitivity(.10, .02, .01, 0, evidence_limit=0, wulf_return_pct=.50)
+        self.assertAlmostEqual(gain_case['allocation']['selected_portfolio_12m_return_scenario']
+                               - loss_case['allocation']['selected_portfolio_12m_return_scenario'], .01)
         self.assertEqual(len(base['valuation']['wacc_curve']), 7)
         self.assertEqual(len(base['valuation']['growth_curve']), 5)
 

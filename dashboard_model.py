@@ -6,12 +6,15 @@ import engine
 ISSUER_LIMIT = .08
 
 
-def run_sensitivity(wacc, terminal_growth, direct_wulf_pct, indirect_wulf_share, evidence_limit=0):
+def run_sensitivity(wacc, terminal_growth, direct_wulf_pct, indirect_wulf_share,
+                    evidence_limit=0, wulf_return_pct=0.0):
     """Revalue WULF and compare the selected trade with an evidence-constrained ETF optimum."""
     if not .08 <= wacc <= .14 or not 0 <= terminal_growth <= .02 or wacc <= terminal_growth:
         raise ValueError('Use WACC 8–14%, terminal growth 0–2%, and WACC above growth.')
     if not 0 <= direct_wulf_pct <= .05 or not 0 <= indirect_wulf_share <= .20:
         raise ValueError('WULF target must be 0–5%; ACWI look-through assumption must be 0–20%.')
+    if not -1.0 <= wulf_return_pct <= 2.0:
+        raise ValueError('WULF one-year return scenario must be between -100% and +200%.')
 
     dates, returns = _history()
     assumed = dict(engine.BASE, project_debt_limit=engine.BASE['project_debt_limit'],
@@ -27,6 +30,32 @@ def run_sensitivity(wacc, terminal_growth, direct_wulf_pct, indirect_wulf_share,
     baseline_indirect_pct = .35 * indirect_wulf_share
     baseline_loss = -FUND_SIZE * baseline_indirect_pct * .50
     proposal_loss = -FUND_SIZE * total_wulf_pct * .50
+    sgov_return = _metrics({'SGOV': 1.0, 'ACWI': 0.0}, returns)['annualized_arithmetic_return']
+    acwi_return = _metrics({'SGOV': 0.0, 'ACWI': 1.0}, returns)['annualized_arithmetic_return']
+
+    def one_year_return(weight, wulf_return):
+        return .65 * sgov_return + (.35 - weight) * acwi_return + weight * wulf_return
+
+    return_cases = [-1.0, -.50, 0.0, .50, 1.0]
+    return_by_weight = []
+    for i in range(11):
+        weight = i * .005
+        value = one_year_return(weight, wulf_return_pct)
+        return_by_weight.append({
+            'direct_wulf_weight_pct': weight,
+            'acwi_weight_pct': .35 - weight,
+            'sell_acwi_dollars': FUND_SIZE * weight,
+            'buy_wulf_dollars': FUND_SIZE * weight,
+            'assumed_wulf_12m_return_pct': wulf_return_pct,
+            'portfolio_12m_return_pct': value,
+            'ending_value_dollars': FUND_SIZE * (1 + value),
+        })
+    return_scenarios = [
+        {'direct_wulf_weight_pct': i * .005,
+         **{f'wulf_{scenario:+.0%}': one_year_return(i * .005, scenario) for scenario in return_cases}}
+        for i in range(11)
+    ]
+    selected_return = one_year_return(direct_wulf_pct, wulf_return_pct)
     checks = [
         {'name': 'Fully invested', 'value': sum(proposal.values()), 'threshold': '100%',
          'status': 'Pass' if math.isclose(sum(proposal.values()), 1, abs_tol=1e-12) else 'Fail'},
@@ -104,6 +133,12 @@ def run_sensitivity(wacc, terminal_growth, direct_wulf_pct, indirect_wulf_share,
                        'baseline_scenario_loss_dollars': baseline_loss,
                        'proposal_scenario_loss_dollars': proposal_loss,
                        'incremental_scenario_loss_dollars': proposal_loss - baseline_loss,
+                       'fund_historical_annualized_return_assumptions': {'SGOV': sgov_return, 'ACWI': acwi_return},
+                       'selected_wulf_12m_return_scenario': wulf_return_pct,
+                       'selected_portfolio_12m_return_scenario': selected_return,
+                       'selected_portfolio_ending_value_dollars': FUND_SIZE * (1 + selected_return),
+                       'return_by_weight': return_by_weight,
+                       'return_scenarios_by_weight': return_scenarios,
                        'proposal_historical_volatility': 'Not tested',
                        'proposal_historical_drawdown': 'Not tested',
                        'historical_coverage': f'{dates[1]} to {dates[-1]}; {len(returns)} monthly returns'},

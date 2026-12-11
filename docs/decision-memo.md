@@ -10,6 +10,8 @@ The analysis and the decision are mine, Mason Smith. This is education, not inve
 
 The dashboard now exposes live WACC, terminal growth, proposed direct WULF weight and assumed ACWI look-through WULF exposure controls. These update DCF sensitivity curves, the proposed allocation, combined WULF exposure, downside dollars and the evidence-constrained fund optimizer. The optimizer selects only among funds with dated return history; it does not claim a global optimum including WULF when WULF return and risk are untested.
 
+The one-year return panel is a scenario calculator across direct WULF weights from 0% to 5% in 0.5% steps. The user selects a WULF return scenario; the table also plots −100%, −50%, 0%, +50% and +100% WULF outcomes. SGOV and ACWI use their annualized arithmetic averages from Project 2's 60 monthly observations. Those ETF averages are reference assumptions, not forecasts, and the selected WULF return is explicitly not a prediction. This replaces the prior presentation that placed the −50% shock as the headline outcome; the shock remains one separate stress case.
+
 The 8% issuer ceiling used to constrain the ACWI look-through scenario is an inherited illustrative portfolio rule. It is applied to direct plus assumed indirect WULF exposure for sensitivity analysis; it is not confirmation of ACWI's constituents or an updated client mandate.
 
 ## What the allocation changes

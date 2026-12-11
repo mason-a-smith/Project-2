@@ -41,7 +41,9 @@ with st.sidebar:
     growth_pct = st.slider('Terminal growth', 0.0, 2.0, 2.0, 0.5, format='%.1f%%')
     direct_pct = st.slider('Proposed direct WULF allocation', 0.0, 5.0, 1.0, 0.5, format='%.1f%%')
     indirect_pct = st.slider('Assumed WULF share embedded in ACWI', 0.0, 20.0, 0.0, 1.0, format='%.0f%%')
+    wulf_return_pct = st.slider('WULF one-year return scenario', -100, 200, 0, 10, format='%d%%')
     st.caption('Indirect exposure is an editable look-through assumption, not verified ACWI holdings. WULF historical returns are not present in the Project 2 dataset.')
+    st.caption('The return slider is a scenario assumption, not a forecast. The return-by-weight table compares losses, flat, and gains.')
 
     st.divider()
     st.subheader('Financing evidence review')
@@ -67,7 +69,8 @@ with st.sidebar:
 report = st.session_state.committee_report
 limit = sum(row['amount'] for row in report['review'])
 model = run_sensitivity(wacc_pct / 100, growth_pct / 100, direct_pct / 100,
-                        indirect_pct / 100, evidence_limit=limit)
+                        indirect_pct / 100, evidence_limit=limit,
+                        wulf_return_pct=wulf_return_pct / 100)
 allocation = model['allocation']
 valuation = model['valuation']
 action = model['portfolio_action']
@@ -85,14 +88,16 @@ else:
     st.info(action['first_block']['reason'])
 st.markdown(f"**System-use verdict: {report['system_use_verdict']['verdict']}** — {report['system_use_verdict']['reason']}")
 
-metric_cols = st.columns(4)
+metric_cols = st.columns(5)
 metric_cols[0].metric('Assumed-funded DCF equity', f"${valuation['assumed_funded_equity_value_m']:,.0f}m",
                       help='Sensitivity uses the historical assumed $3.5bn facility. It is not a verified commitment.')
-metric_cols[1].metric('WULF look-through exposure', f"{allocation['total_wulf_exposure_pct_nav']:.2%}",
+metric_cols[1].metric('WULF 12-month scenario', f"{wulf_return_pct:+d}%",
+                      help='User-selected scenario, not a prediction of WULF actual return.')
+metric_cols[2].metric('Portfolio 12-month scenario', f"{allocation['selected_portfolio_12m_return_scenario']:.2%}",
+                      delta=f"${allocation['selected_portfolio_ending_value_dollars']:,.0f} ending value")
+metric_cols[3].metric('WULF look-through exposure', f"{allocation['total_wulf_exposure_pct_nav']:.2%}",
                       help='Direct proposed WULF plus the selected ACWI look-through assumption.')
-metric_cols[2].metric('Portfolio loss at WULF -50%', f"${-allocation['proposal_scenario_loss_dollars']:,.0f}",
-                      help='ACWI assumed flat except for the WULF look-through portion.')
-metric_cols[3].metric('SGOV reserve headroom', f"${allocation['reserve_headroom_dollars']:,.0f}",
+metric_cols[4].metric('SGOV reserve headroom', f"${allocation['reserve_headroom_dollars']:,.0f}",
                       help='SGOV reserve eligibility remains provisional; headroom is above the 3% modeled minimum.')
 
 st.subheader('Allocation comparison')
@@ -120,6 +125,29 @@ direct_chart = pd.DataFrame([
     {'Portfolio':'Evidence-constrained optimum','Direct WULF (%)':0.0},
 ]).set_index('Portfolio')
 st.bar_chart(direct_chart, height=200)
+st.subheader('One-year portfolio return across WULF allocations')
+st.caption('Each line changes only WULF’s one-year return scenario; no probability is assigned to any line. SGOV and ACWI use their annualized arithmetic averages from Project 2’s 60 monthly returns. ACWI stays at its observed aggregate fund estimate because WULF-specific look-through returns are unavailable; the indirect-exposure slider affects exposure and stress tests, not this return estimate. These are scenario estimates, not forecasts or guarantees.')
+scenario_chart = pd.DataFrame(allocation['return_scenarios_by_weight']).set_index('direct_wulf_weight_pct')
+scenario_chart.index = [f'{v:.1%}' for v in scenario_chart.index]
+scenario_chart.columns = [c.replace('wulf_', 'WULF ').replace('+', '+') for c in scenario_chart.columns]
+scenario_chart = scenario_chart * 100
+st.line_chart(scenario_chart, height=300)
+returns_table = pd.DataFrame(allocation['return_by_weight'])
+returns_table['direct_wulf_weight_pct'] = returns_table['direct_wulf_weight_pct'].map(lambda v:f'{v:.1%}')
+returns_table['acwi_weight_pct'] = returns_table['acwi_weight_pct'].map(lambda v:f'{v:.1%}')
+returns_table['sell_acwi_dollars'] = returns_table['sell_acwi_dollars'].map(lambda v:f'${v:,.0f}')
+returns_table['buy_wulf_dollars'] = returns_table['buy_wulf_dollars'].map(lambda v:f'${v:,.0f}')
+returns_table['assumed_wulf_12m_return_pct'] = returns_table['assumed_wulf_12m_return_pct'].map(lambda v:f'{v:+.0%}')
+returns_table['portfolio_12m_return_pct'] = returns_table['portfolio_12m_return_pct'].map(lambda v:f'{v:.2%}')
+returns_table['ending_value_dollars'] = returns_table['ending_value_dollars'].map(lambda v:f'${v:,.0f}')
+returns_table = returns_table.rename(columns={
+    'direct_wulf_weight_pct':'Direct WULF', 'acwi_weight_pct':'ACWI remaining',
+    'sell_acwi_dollars':'Sell ACWI', 'buy_wulf_dollars':'Buy WULF',
+    'assumed_wulf_12m_return_pct':'WULF scenario',
+    'portfolio_12m_return_pct':'Portfolio return', 'ending_value_dollars':'Ending value',
+})
+with st.expander('Return table for every 0.5% WULF allocation step', expanded=True):
+    st.dataframe(returns_table, hide_index=True, width='stretch')
 compare_left, compare_right = st.columns([1.4, 1])
 with compare_left:
     rows = [
@@ -147,7 +175,7 @@ with compare_right:
     st.metric('Indirect WULF through ACWI', f"{allocation['indirect_wulf_exposure_pct_nav']:.2%} of NAV",
               f"{indirect_pct:.0f}% assumed ACWI look-through")
     st.metric('Remaining 8% issuer capacity', f"{max(0, allocation['issuer_cap_pct']-allocation['total_wulf_exposure_pct_nav']):.2%}")
-    st.caption(f"Downside comparison: selected portfolio loss ${-allocation['proposal_scenario_loss_dollars']:,.0f}; reference loss ${-allocation['baseline_scenario_loss_dollars']:,.0f}; incremental loss ${-allocation['incremental_scenario_loss_dollars']:,.0f}.")
+    st.caption(f"Under the separate WULF -50% / rest-of-ACWI-flat stress: selected portfolio loses ${-allocation['proposal_scenario_loss_dollars']:,.0f}; reference loses ${-allocation['baseline_scenario_loss_dollars']:,.0f}; incremental loss is ${-allocation['incremental_scenario_loss_dollars']:,.0f}.")
 
 st.subheader('WULF valuation sensitivity')
 st.caption('WACC and terminal growth update Project 1’s DCF live. This chart uses the assumed funded case; actual evidence-supported financing remains shown separately below.')
