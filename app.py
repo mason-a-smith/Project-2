@@ -29,11 +29,9 @@ from ai_review import ROOT
 from committee import FUND_SIZE, _history, _metrics, decide
 from dashboard_model import run_sensitivity
 
-st.set_page_config(page_title='TeraWulf portfolio decision studio', page_icon='📊', layout='wide')
+st.set_page_config(page_title='TeraWulf portfolio decision studio', layout='wide')
 st.title('Investment Committee | TeraWulf Allocation Studio')
 st.caption('Project 1 financing and valuation joined to Project 2’s dated fund portfolio workflow.')
-st.info('I used OpenAI Codex to integrate the corporate forecast, review financing evidence and build this interactive portfolio analysis. The financing review can replay the documented AI analysis or call Purdue GenAI Studio.')
-st.info('The analysis and the decision are mine, Mason Smith. This is education, not investment advice.')
 
 with st.sidebar:
     st.header('Live assumptions')
@@ -103,7 +101,7 @@ metric_cols[4].metric('SGOV reserve headroom', f"${allocation['reserve_headroom_
 st.subheader('Allocation comparison')
 base = allocation['baseline']
 proposal = allocation['proposal']
-st.info(f"Your slider sets direct WULF to {direct_pct:.1f}% (${trade:,.0f}); ACWI falls to {proposal['ACWI']:.1%}. This changes the selected what-if row. The evidence-constrained optimum is calculated only over SGOV and ACWI because WULF has no dated return/risk series and is blocked by the current funding evidence.")
+st.caption(f"Selected what-if: {direct_pct:.1f}% direct WULF (${trade:,.0f}); ACWI {proposal['ACWI']:.1%}. The ETF-only optimum uses SGOV and ACWI because Project 2 lacks dated WULF return/risk data.")
 if optimal:
     optimum_weights = optimal['weights']
     optimal_row = {'Portfolio':'Evidence-constrained ETF optimum', 'SGOV':optimum_weights['SGOV'],
